@@ -51,6 +51,7 @@ section{padding:72px 0}
 .row .b.y{background:var(--yel);border:2px solid var(--ink)}
 .row .b.r{background:var(--red)}
 .row .v{font-weight:800;text-align:right}
+.lead{margin-top:18px;max-width:520px}.lead label{display:block;font-weight:700;margin-bottom:8px}.lead input[type=email]{width:100%;font-size:18px;padding:13px 14px;border:3px solid var(--ink);margin-bottom:12px;box-sizing:border-box}.lead .zgoda{font-weight:400;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}.lead .zgoda input{width:20px;height:20px;flex:none;margin-top:1px}.lead-msg{font-weight:700;margin-top:12px;min-height:1em}.lead-small{font-size:12px;opacity:.7;margin-top:6px}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .result{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{border:3px solid var(--ink);padding:18px;background:var(--paper)}
@@ -217,7 +218,16 @@ footer b{color:var(--yel)}
    <span class="tag">BEZPŁATNIE</span>
    <h2>Checklista: zanim podpiszesz umowę franczyzy</h2>
    <p>25 pytań, które warto zadać, zanim oddasz swoje oszczędności i swój podpis: opłaty, weksel in blanco, kary umowne, zakaz konkurencji, lokal i czerwone flagi.</p>
-   <p style="margin-top:18px"><a class="btn" style="font-size:17px;padding:14px 22px" href="checklista.pdf" download="Checklista-franczyza-Ukryty-Koszt.pdf">Pobierz checklistę za darmo</a></p>
+   <form id="lead" class="lead" novalidate>
+    <label for="lead-email">Podaj e-mail, a checklista pobierze się od razu:</label>
+    <input id="lead-email" name="EMAIL" type="email" autocomplete="email" placeholder="twoj@email.pl" required>
+    <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <input type="hidden" name="locale" value="pl">
+    <label class="zgoda"><input id="lead-zgoda" type="checkbox" required> Zgadzam się na e-maile od Ukryty Koszt: nowe odcinki, porady i oferty naszych narzędzi. Mogę zrezygnować w każdej chwili jednym kliknięciem.</label>
+    <button class="btn" type="submit" style="font-size:17px;padding:14px 22px">Pobierz checklistę za darmo</button>
+    <p id="lead-msg" class="lead-msg" role="status"></p>
+    <p class="lead-small">Adres zapisujemy w serwisie Brevo (UE) wyłącznie w tym celu. Bez spamu.</p>
+   </form>
   </div>
  </div>
 </section>
@@ -257,5 +267,17 @@ footer b{color:var(--yel)}
   <p style="margin-top:8px">Treści mają charakter edukacyjny i nie są poradą podatkową, prawną ani inwestycyjną. Płatności obsługuje Hotmart.</p>
  </div>
 </footer>
+<script>
+(function(){var f=document.getElementById('lead');if(!f)return;var m=document.getElementById('lead-msg');
+var URL='https://83343bb0.sibforms.com/serve/MUIFAENmbU1FJM6xKjgXT8Gy0kR7J4QCMKiVwV6wYzAebRsRRNojMKDvmQNxSySaA2P0d81uy4oHo87KyZQunorUFXjBXutVm-x4WC-zvPQOtgKV-VrFXtajvW-iTjIp4EuZrhbG50E_xhTXoFyWlou-onofJiSTxLD15EVB5rD8VK4p_yXEZ_6R8R_X3LgfjMDpbxhJm-RMdAr15w==';
+function pobierz(){var a=document.createElement('a');a.href='checklista.pdf';a.download='Checklista-franczyza-Ukryty-Koszt.pdf';document.body.appendChild(a);a.click();a.remove();}
+f.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('lead-email');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){m.textContent='Wpisz poprawny adres e-mail.';em.focus();return;}
+if(!document.getElementById('lead-zgoda').checked){m.textContent='Zaznacz zgodę, żeby pobrać checklistę.';return;}
+var b=f.querySelector('button');b.disabled=true;m.textContent='Chwileczkę…';
+fetch(URL,{method:'POST',mode:'no-cors',body:new FormData(f)}).catch(function(){}).then(function(){
+m.innerHTML='Gotowe! Checklista się pobiera. Jeśli nie, <a href="checklista.pdf" download="Checklista-franczyza-Ukryty-Koszt.pdf">kliknij tutaj</a>.';pobierz();b.disabled=false;
+if(window.gtag)gtag('event','generate_lead');});});})();
+</script>
 </body>
 </html>
